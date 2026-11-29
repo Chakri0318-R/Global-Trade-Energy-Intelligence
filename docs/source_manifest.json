@@ -1,8 +1,7 @@
-
 {
   "project": "Global Trade Energy Intelligence",
   "use_case": "UC2",
-  "manifest_version": "1.0.0",
+  "manifest_version": "1.1.0",
   "verification_date": "2026-11-29",
   "snapshot_type": "cached",
   "sources": [
@@ -77,10 +76,70 @@
     "potential_common_source_end": "2026-09",
     "potential_common_source_months": 225
   },
+  "live_source_probe": {
+    "probe_date": "2026-11-29",
+    "probe_timestamp_utc": "2026-11-29T12:05:27.359179+00:00",
+    "script_path": "scripts/source_probe.py",
+    "execution_command": "python scripts/source_probe.py --case UC2",
+    "evidence_path": "docs/source_probe_results.txt",
+    "execution_status": "PASSED",
+    "sources_verified": 2,
+    "repeat_execution_checksum_match": true,
+    "cached_sources_modified": false,
+    "eurostat": {
+      "http_status": 200,
+      "dataset_label": "Natural gas imports - monthly data",
+      "publisher": "ESTAT",
+      "publisher_last_updated": "2026-11-25T23:00:00+0100",
+      "dimensions": ["freq", "siec", "partner", "unit", "geo", "time"],
+      "dimension_sizes": [1, 1, 5, 1, 5, 12],
+      "earliest_returned_period": "2025-11",
+      "latest_returned_period": "2026-10",
+      "cached_latest_period": "2026-09",
+      "expected_observations": 300,
+      "valid_observations": 295,
+      "missing_observations": 5,
+      "completeness_percentage": 98.33,
+      "newer_period_returned": true,
+      "response_sha256": "614854742607822ee93b39f5c7cee539a524891b11b23da55c208f4f810f353b",
+      "request_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ti_gasm?lang=EN&freq=M&siec=G3000&unit=MIO_M3&geo=BE&geo=CY&geo=DE&geo=IT&geo=LV&partner=AL&partner=CA&partner=RU&partner=CH&partner=UK&lastTimePeriod=12",
+      "probe_status": "PASSED"
+    },
+    "world_bank": {
+      "source_page_http_status": 200,
+      "workbook_http_status": 200,
+      "workbook_url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+      "workbook_rows": 808,
+      "workbook_columns": 72,
+      "stated_update_date": "2026-11-03",
+      "http_last_modified": "Tue, 03 Nov 2026 19:30:42 GMT",
+      "latest_valid_price_month": "2026-10",
+      "cached_latest_period": "2026-09",
+      "newer_valid_price_month_available": true,
+      "workbook_size_bytes": 587760,
+      "workbook_sha256": "3c8d9d8dbb48342fdbf24777c39a8ce8964cc2fd0958f72f6779e6e4ad99cde2",
+      "probe_status": "PASSED"
+    },
+    "limitations": [
+      "Live source probing does not constitute a complete automated refresh.",
+      "Five missing Eurostat observations remain to be individually identified.",
+      "A newer returned Eurostat period does not guarantee complete country-partner coverage.",
+      "Live response payloads were retrieved into memory but were not cached as new source snapshots.",
+      "Historical cached source authentication remains partial."
+    ]
+  },
   "validation_status": {
     "cached_source_hashes_recorded": true,
     "cached_pipeline_reproducibility": "PASSED",
     "historical_source_authentication": "PARTIAL",
+    "live_source_probe": "PASSED",
+    "live_source_probe_date": "2026-11-29",
+    "live_source_probe_evidence": "docs/source_probe_results.txt",
+    "live_sources_verified": 2,
+    "latest_live_eurostat_period": "2026-10",
+    "latest_live_world_bank_period": "2026-10",
+    "new_monthly_period_identified": true,
+    "cached_source_integrity_after_probe": "PASSED",
     "live_api_refresh": "NOT_VALIDATED",
     "automated_source_refresh": "NOT_VALIDATED"
   }

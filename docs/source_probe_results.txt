@@ -1,0 +1,39 @@
+============================================================
+UC2 - LIVE PUBLIC DATA SOURCE PROBE
+Probe timestamp (UTC): 2026-11-29T12:05:27.359179+00:00
+============================================================
+
+--- EUROSTAT SOURCE PROBE ---
+HTTP status: 200
+Dataset: Natural gas imports - monthly data
+Publisher: ESTAT
+Last updated: 2026-11-25T23:00:00+0100
+Dimensions: ['freq', 'siec', 'partner', 'unit', 'geo', 'time']
+Dimension sizes: [1, 1, 5, 1, 5, 12]
+Earliest returned period: 2025-11
+Latest returned period: 2026-10
+Valid observations: 295
+Cached latest column: 2026-09
+Newer period returned: True
+Response SHA-256: 614854742607822ee93b39f5c7cee539a524891b11b23da55c208f4f810f353b
+Request URL: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ti_gasm?lang=EN&freq=M&siec=G3000&unit=MIO_M3&geo=BE&geo=CY&geo=DE&geo=IT&geo=LV&partner=AL&partner=CA&partner=RU&partner=CH&partner=UK&lastTimePeriod=12
+EUROSTAT PROBE: PASSED
+
+--- WORLD BANK SOURCE PROBE ---
+Source page HTTP status: 200
+Workbook HTTP status: 200
+Workbook URL: https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx
+Workbook dimensions: (808, 72)
+Workbook update date: November 03, 2026
+HTTP Last-Modified: Tue, 03 Nov 2026 19:30:42 GMT
+Latest valid gas price month: 2026-10
+Cached latest month: 2026-09
+Newer valid price month available: True
+Workbook size: 587760
+Workbook SHA-256: 3c8d9d8dbb48342fdbf24777c39a8ce8964cc2fd0958f72f6779e6e4ad99cde2
+WORLD BANK PROBE: PASSED
+
+============================================================
+Sources accessible and validated: 2/2
+Cached source files: NOT MODIFIED
+FINAL LIVE SOURCE PROBE: PASSED
