@@ -1,2 +1,12 @@
-# Auto detect text files and perform LF normalization
+# Automatically normalize general text files
 * text=auto
+
+# Preserve exact dataset bytes for SHA-256 verification
+*.csv -text
+*.tsv -text
+*.txt -text
+
+# Binary project files
+*.xlsx binary
+*.pbix binary
+*.pdf binary
