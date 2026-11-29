@@ -1,0 +1,7 @@
+reporter,observations,pearson_level,spearman_level,change_observations,pearson_change,spearman_change
+Belgium,69,0.4807,0.3087,68,0.1108,0.0666
+Cyprus,69,,,68,,
+Germany,68,0.2767,0.2568,67,-0.016,0.0134
+Italy,68,0.4078,0.2791,67,0.2045,0.1521
+Latvia,69,0.091,0.0983,68,0.0542,0.036
+Five_reporter_aggregate,68,0.4099,0.3203,67,0.0892,0.0758

@@ -1,0 +1,6 @@
+reporter,target_month,current_import,seasonal_import,last_month_prediction,seasonal_naive_prediction,ridge_prediction,forecast_method_note,recommended_model,recommended_prediction,forecast_status
+BE,2026-10-01,2630.0,3967.2,2630.0,3967.2,3139.965321657769,Standard October 2026 forecast,Ridge Regression,3139.965321657769,Standard one-month forecast
+CY,2026-10-01,0.0,0.0,0.0,0.0,3.669458507278705,Standard October 2026 forecast,Last-Month Naive,0.0,Standard one-month forecast
+DE,2026-10-01,,8095.448,6738.143,8095.448,,Fallback: August 2026 carry-forward; September missing,Last-Month Naive,6738.143,Fallback: August observation carried forward to October
+IT,2026-10-01,4719.915,5184.324,4719.915,5184.324,4870.226185363741,Standard October 2026 forecast,Ridge Regression,4870.226185363741,Standard one-month forecast
+LV,2026-10-01,157.496,154.093,157.496,154.093,137.5818495320309,Standard October 2026 forecast,Last-Month Naive,157.496,Standard one-month forecast

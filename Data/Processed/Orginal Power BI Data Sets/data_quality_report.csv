@@ -1,0 +1,14 @@
+test,status,details
+Duplicate reporter-month check,PASS,Duplicates found: 0
+Monthly coverage check,PASS,"Months per reporter: {'BE': 69, 'CY': 69, 'DE': 69, 'IT': 69, 'LV': 69}"
+Five-partner total check,PASS,Stored totals compared with independently recalculated totals
+HHI recalculation check,PASS,HHI recalculated for 224 records
+Top-partner share check,PASS,Share recalculated for 224 records
+HHI range check,PASS,"HHI values are within the theoretical five-partner range of 2,000–10,000"
+Top-partner share range check,PASS,Top-partner shares are within the theoretical five-partner range of 20%–100%
+Coverage recalculation check,PASS,Coverage recalculated for 271 records
+Missing partner handling check,PASS,Incomplete observations: 3
+Partner shares sum to 100%,PASS,Checked 224 calculated records
+Zero-denominator handling,PASS,Checked 118 zero-total records
+Gas price completeness,PASS,Missing price observations: 0
+Coverage edge-case handling,PASS,Checked 73 records

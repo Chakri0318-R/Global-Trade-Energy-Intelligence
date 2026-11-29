@@ -1,0 +1,21 @@
+UC2 GLOBAL TRADE ENERGY INTELLIGENCE
+REPRODUCIBILITY VERIFICATION REPORT
+=============================================
+Verification date: 2026-11-29T06:21:41
+Notebook: UC2 Script2_reproducibility_test.ipynb
+Fresh-kernel execution: PASSED
+Executed code cells: 32
+Execution errors: 0
+SHA-256 verification: PASSED
+Verified datasets: 6
+
+VERIFIED FILES:
+- uc2_analysis_validated.csv
+- uc2_early_warning_validated.csv
+- uc2_forecast_model_comparison.csv
+- uc2_forecast_country_metrics.csv
+- uc2_forecast_test_predictions.csv
+- uc2_october_2026_forecasts.csv
+
+All six datasets matched their recorded SHA-256 hashes.
+Verification confirms byte-for-byte output reproducibility.
