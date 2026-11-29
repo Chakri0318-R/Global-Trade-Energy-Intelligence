@@ -1,0 +1,87 @@
+
+{
+  "project": "Global Trade Energy Intelligence",
+  "use_case": "UC2",
+  "manifest_version": "1.0.0",
+  "verification_date": "2026-11-29",
+  "snapshot_type": "cached",
+  "sources": [
+    {
+      "source_id": "eurostat_natural_gas",
+      "publisher": "Eurostat",
+      "dataset_code": "nrg_ti_gasm",
+      "source_url": "https://ec.europa.eu/eurostat/web/products-datasets/-/nrg_ti_gasm",
+      "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ti_gasm",
+      "file_path": "Data/Raw/estat_nrg_ti_gasm (1).tsv",
+      "format": "TSV",
+      "size_bytes": 29067057,
+      "sha256": "672c4499a40809194da0fbfa1c02c8a08f532d108782da3da9c5d7fb8c0a5b52",
+      "frequency": "M",
+      "product_code": "G3000",
+      "unit": "MIO_M3",
+      "first_month_column": "2008-01",
+      "last_month_column": "2026-09",
+      "monthly_columns": 225,
+      "official_release_date": null,
+      "download_date": null,
+      "local_creation_timestamp": "2026-11-23T19:36:43",
+      "local_modification_timestamp": "2026-10-21T21:04:41",
+      "reporters": ["BE", "CY", "DE", "IT", "LV"],
+      "partners": ["AL", "CA", "RU", "CH", "UK"],
+      "missing_value_marker": ":",
+      "licensing_url": "https://ec.europa.eu/eurostat/help/copyright-notice",
+      "provenance_status": "historical_release_date_unverified"
+    },
+    {
+      "source_id": "world_bank_pink_sheet",
+      "publisher": "World Bank",
+      "dataset_name": "Commodity Price Data (The Pink Sheet)",
+      "source_url": "https://www.worldbank.org/en/research/commodity-markets",
+      "file_path": "Data/Raw/CMO-Historical-Data-Monthly.xlsx",
+      "format": "XLSX",
+      "size_bytes": 593126,
+      "sha256": "28224459fbfacf4c6eef5de418fe28751fa31c79e6c9659dfd0bd7079e876045",
+      "worksheet": "Monthly Prices",
+      "selected_variable": "Natural gas, Europe",
+      "unit": "USD/MMBtu",
+      "frequency": "monthly",
+      "first_month": "1960-01",
+      "last_month": "2026-09",
+      "stated_update_date": "2026-10-02",
+      "download_date": null,
+      "worksheet_rows": 807,
+      "worksheet_columns": 72,
+      "licensing_url": "https://datacatalog.worldbank.org/public-licenses",
+      "provenance_status": "modified_workbook_suspected",
+      "official_original_verified": false,
+      "price_series_validation": {
+        "start_month": "2021-01",
+        "end_month": "2026-09",
+        "expected_observations": 69,
+        "valid_observations": 69,
+        "unique_months": 69,
+        "missing_observations": 0,
+        "duplicate_months": 0,
+        "completeness_percentage": 100,
+        "status": "PASSED"
+      }
+    }
+  ],
+  "analytical_scope": {
+    "start_month": "2021-01",
+    "end_month": "2026-09",
+    "expected_months": 69,
+    "reporting_country_count": 5,
+    "selected_partner_count": 5,
+    "potential_common_source_start": "2008-01",
+    "potential_common_source_end": "2026-09",
+    "potential_common_source_months": 225
+  },
+  "validation_status": {
+    "cached_source_hashes_recorded": true,
+    "cached_pipeline_reproducibility": "PASSED",
+    "historical_source_authentication": "PARTIAL",
+    "live_api_refresh": "NOT_VALIDATED",
+    "automated_source_refresh": "NOT_VALIDATED"
+  }
+}
