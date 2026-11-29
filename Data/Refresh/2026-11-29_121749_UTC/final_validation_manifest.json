@@ -1,0 +1,285 @@
+{
+  "project": "Global Trade Energy Intelligence",
+  "use_case": "UC2",
+  "manifest_version": "1.0.0",
+  "refresh_id": "2026-11-29_121749_UTC",
+  "validation_date": "2026-11-29",
+  "analysis_period": {
+    "start_month": "2021-01",
+    "end_month": "2026-10",
+    "baseline_end_month": "2026-09",
+    "additional_months": 1
+  },
+  "source_integrity": {
+    "baseline_sources_verified": 2,
+    "refreshed_sources_verified": 2,
+    "baseline_sources": [
+      {
+        "file_path": "Data/Raw/estat_nrg_ti_gasm (1).tsv",
+        "size_bytes": 29067057,
+        "sha256": "672c4499a40809194da0fbfa1c02c8a08f532d108782da3da9c5d7fb8c0a5b52"
+      },
+      {
+        "file_path": "Data/Raw/CMO-Historical-Data-Monthly.xlsx",
+        "size_bytes": 593126,
+        "sha256": "28224459fbfacf4c6eef5de418fe28751fa31c79e6c9659dfd0bd7079e876045"
+      }
+    ],
+    "refreshed_sources": [
+      {
+        "file_path": "Data/Refresh/2026-11-29_121749_UTC/eurostat_nrg_ti_gasm.json",
+        "size_bytes": 33655,
+        "sha256": "bb304846c8b3bdec4238d06f8db8e1e0711f8bf1ca3b9c40860a1de2ac1de2da"
+      },
+      {
+        "file_path": "Data/Refresh/2026-11-29_121749_UTC/CMO-Historical-Data-Monthly.xlsx",
+        "size_bytes": 587760,
+        "sha256": "3c8d9d8dbb48342fdbf24777c39a8ce8964cc2fd0958f72f6779e6e4ad99cde2"
+      }
+    ],
+    "status": "PASSED"
+  },
+  "analytical_mart": {
+    "baseline_rows": 345,
+    "refreshed_rows": 350,
+    "additional_rows": 5,
+    "columns": 25,
+    "decoded_eurostat_positions": 2100,
+    "valid_eurostat_observations": 2090,
+    "missing_eurostat_observations": 10,
+    "flagged_eurostat_observations": 6,
+    "valid_gas_prices": 70,
+    "baseline_methodology_reconciliation": "PASSED",
+    "dynamic_data_quality_tests": "PASSED",
+    "numerical_tolerance": 1e-08,
+    "status": "PASSED"
+  },
+  "historical_revisions": {
+    "eurostat_revision_counts": {
+      "unchanged": 2058,
+      "missing_to_available": 6,
+      "both_missing": 4,
+      "numeric_revision": 2
+    },
+    "eurostat_changed_records": 12,
+    "eurostat_status_changes": 6,
+    "world_bank_revision_counts": {
+      "unchanged": 69
+    },
+    "world_bank_changed_records": 0
+  },
+  "forecast_evaluation": {
+    "target_month": "2026-10",
+    "unit": "million cubic metres",
+    "reporting_countries": 5,
+    "available_actuals": 4,
+    "evaluation_coverage_pct": 80.0,
+    "excluded_reporters": [
+      "DE"
+    ],
+    "provisional_actual_reporters": [
+      "IT"
+    ],
+    "zero_actual_reporters": [
+      "CY"
+    ],
+    "recommended_forecast_metrics": {
+      "evaluated_observations": 4,
+      "mae": 32.966123244622544,
+      "rmse": 39.35530582961366,
+      "mean_signed_error": -18.896123244622537,
+      "wape_pct": 1.599662039278701,
+      "mape_pct": 8.156493729892427,
+      "mape_observations": 3
+    },
+    "common_sample_model_comparison": [
+      {
+        "model": "Ridge Regression",
+        "evaluation_sample": "common_available_actuals",
+        "evaluated_observations": 4,
+        "mae": 28.904950254449943,
+        "rmse": 37.02914498752957,
+        "mean_signed_error": -22.957296234795137,
+        "wape_pct": 1.4025959718155578,
+        "mape_pct": 3.024880077653872,
+        "mape_observations": 3
+      },
+      {
+        "model": "Recommended Model",
+        "evaluation_sample": "common_available_actuals",
+        "evaluated_observations": 4,
+        "mae": 32.966123244622544,
+        "rmse": 39.35530582961366,
+        "mean_signed_error": -18.896123244622537,
+        "wape_pct": 1.599662039278701,
+        "mape_pct": 8.156493729892427,
+        "mape_observations": 3
+      },
+      {
+        "model": "Last-Month Naive",
+        "evaluation_sample": "common_available_actuals",
+        "evaluated_observations": 4,
+        "mae": 198.03525000000005,
+        "rmse": 299.932507825094,
+        "mean_signed_error": -183.96525000000005,
+        "wape_pct": 9.6095458211254,
+        "mape_pct": 14.495101190325332,
+        "mape_observations": 3
+      },
+      {
+        "model": "Seasonal Naive",
+        "evaluation_sample": "common_available_actuals",
+        "evaluated_observations": 4,
+        "mae": 265.58624999999984,
+        "rmse": 408.36327896647344,
+        "mean_signed_error": 265.58624999999984,
+        "wape_pct": 12.887418976348217,
+        "mape_pct": 16.2275465794739,
+        "mape_observations": 3
+      }
+    ],
+    "excluding_provisional_metrics": {
+      "evaluated_observations": 3,
+      "mae": 27.82489278074374,
+      "rmse": 35.841252894944915,
+      "mean_signed_error": -9.064892780743728,
+      "wape_pct": 2.510776403400268,
+      "mape_pct": 11.742835812718434,
+      "mape_observations": 2
+    },
+    "model_retraining_performed": false,
+    "original_forecasts_modified": false,
+    "original_forecast_integrity": "PASSED",
+    "status": "PASSED"
+  },
+  "reproducibility": {
+    "validation_type": "Cached-source output regeneration in the existing isolated Python environment",
+    "original_output_files": 16,
+    "regenerated_output_files": 16,
+    "exact_sha256_matches": 16,
+    "missing_files": [],
+    "unexpected_files": [],
+    "mismatched_files": [],
+    "exact_match_percentage": 100.0,
+    "cached_source_reproducibility": "PASSED",
+    "fresh_clone_validation": "PENDING",
+    "cross_environment_validation": "NOT_TESTED"
+  },
+  "supporting_evidence": {
+    "baseline_source_manifest": {
+      "file_path": "docs/source_manifest.json",
+      "size_bytes": 17234,
+      "sha256": "28faa9d0c36f6aa4b8708d5d38b431efd07323386e900952b5070ac4e7a8a24c"
+    },
+    "refresh_source_manifest": {
+      "file_path": "Data/Refresh/2026-11-29_121749_UTC/source_manifest.json",
+      "size_bytes": 4147,
+      "sha256": "8cfab26a2c94cfc85f49ba11c3901617f33f6658ca03d821e6f3edbd878ebc54"
+    },
+    "analytical_validation_report": {
+      "file_path": "Data/Refresh/2026-11-29_121749_UTC/Processed/refresh_validation_report.json",
+      "size_bytes": 3504,
+      "sha256": "975442dd4a8d338e98b5317f8b9895f5a0e80fb99b958e7685ea63b9a9704bf8"
+    },
+    "forecast_evaluation_report": {
+      "file_path": "Data/Refresh/2026-11-29_121749_UTC/Processed/Forecast_Evaluation/october_forecast_evaluation_report.json",
+      "size_bytes": 4468,
+      "sha256": "24aa30ac775c7efd031a721382a2b29706f74eb5dc289a0bab358706e536efb5"
+    },
+    "original_forecast": {
+      "file_path": "Data/Processed/Reproducible Pipeline/uc2_october_2026_forecasts.csv",
+      "size_bytes": 974,
+      "sha256": "6ff70f115a5bec67f62e32c8f6f88e517387c5411cb97dcd35395633fabbe8c0"
+    }
+  },
+  "output_checksums": [
+    {
+      "relative_path": "Forecast_Evaluation/october_forecast_evaluation_report.json",
+      "sha256": "24aa30ac775c7efd031a721382a2b29706f74eb5dc289a0bab358706e536efb5"
+    },
+    {
+      "relative_path": "Forecast_Evaluation/uc2_october_forecast_evaluation.csv",
+      "sha256": "847e5ee5278259be5eb5ac824b65dedb81615ef46fc710a3ccc353395c8c8bf6"
+    },
+    {
+      "relative_path": "Forecast_Evaluation/uc2_october_model_comparison.csv",
+      "sha256": "ec9f3e2df50164bb4523280e3c332944a72ad82859d6536d9a93f8a2df78d19a"
+    },
+    {
+      "relative_path": "Forecast_Evaluation/uc2_october_sensitivity_analysis.csv",
+      "sha256": "41e1a99d0c89854734583733540752ed0e1bfe9c8d7b804dab60e87f39682d1a"
+    },
+    {
+      "relative_path": "eurostat_decoded_observations.csv",
+      "sha256": "d0c2babbb61f26ca0a98f8510c8167ef075e347987f21919fb8de785558dadfe"
+    },
+    {
+      "relative_path": "eurostat_flagged_observations.csv",
+      "sha256": "5e04dc74b6b4ee7ef6291b5edde7fa8b416906502340bcdddfd98d1056c180c6"
+    },
+    {
+      "relative_path": "eurostat_historical_comparison.csv",
+      "sha256": "c595eb71e5cee21408eca73a1e3cb925f6b836958499162c40eb93782f3534e2"
+    },
+    {
+      "relative_path": "eurostat_historical_revisions.csv",
+      "sha256": "a487c82cffc37616dc73fcefe8cf0b4f006f271833948803df31dc69d43aa317"
+    },
+    {
+      "relative_path": "eurostat_missing_observations.csv",
+      "sha256": "74dbd6aca5a997f570e34c315f50b5c1e3dc9f8bd8e9dda79cb2bce140ca5874"
+    },
+    {
+      "relative_path": "refresh_validation_report.json",
+      "sha256": "975442dd4a8d338e98b5317f8b9895f5a0e80fb99b958e7685ea63b9a9704bf8"
+    },
+    {
+      "relative_path": "uc2_analysis_refreshed.csv",
+      "sha256": "e176051c09861017c8cc32e85b42adbbe13c74d4795fd188c2b9b9adee4824e5"
+    },
+    {
+      "relative_path": "uc2_exposure_shift_refreshed.csv",
+      "sha256": "5f9ad0d57bd260c3720d591e082378f5768afbf72e0fe76a6d76797eeb719542"
+    },
+    {
+      "relative_path": "uc2_october_2026_actuals.csv",
+      "sha256": "2d2884e8e450737dfd7148712dd17916ad919f701efb3363f000aa4baceb05bb"
+    },
+    {
+      "relative_path": "world_bank_historical_comparison.csv",
+      "sha256": "851622f8873873d3548084d157fe63923d276f4a8c2f878fcb181c3e80679b7e"
+    },
+    {
+      "relative_path": "world_bank_historical_revisions.csv",
+      "sha256": "9fed420d2c99e112ddb4e3883f77465ff91cd5fe2e35292939ff5ce53d4cf183"
+    },
+    {
+      "relative_path": "world_bank_monthly_gas_prices.csv",
+      "sha256": "70e80abaa757a68aebd6cdd65cce7090853d725541811689ffca641314386c7c"
+    }
+  ],
+  "validation_status": {
+    "source_integrity": "PASSED",
+    "baseline_output_integrity": "PASSED",
+    "analytical_output_integrity": "PASSED",
+    "forecast_output_integrity": "PASSED",
+    "dynamic_data_quality_tests": "PASSED",
+    "forecast_evaluation": "PASSED",
+    "cached_source_reproducibility": "PASSED",
+    "fresh_clone_validation": "PENDING"
+  },
+  "limitations": [
+    "Refresh retrieval uses a fixed October 2026 endpoint.",
+    "Automatic discovery of future releases has not been validated.",
+    "Germany's October actual is unavailable.",
+    "Italy's October actual is provisional.",
+    "Forecast evaluation covers one target month.",
+    "Forecast creation timing has not been independently authenticated.",
+    "Exact reproducibility was demonstrated in the existing isolated Python environment.",
+    "Fresh-clone validation remains pending.",
+    "Historical baseline source authentication remains partial.",
+    "The analytical report records forecast evaluation as PENDING because it precedes the separate evaluation stage.",
+    "A pandas FutureWarning concerning null representations remains non-blocking in the pinned environment."
+  ],
+  "overall_status": "PASSED_WITH_DOCUMENTED_LIMITATIONS"
+}

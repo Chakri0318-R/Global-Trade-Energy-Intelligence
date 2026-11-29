@@ -1,0 +1,112 @@
+{
+  "project": "Global Trade Energy Intelligence",
+  "use_case": "UC2",
+  "refresh_id": "2026-11-29_121749_UTC",
+  "analysis_start": "2021-01",
+  "analysis_end": "2026-10",
+  "baseline_mart_rows": 345,
+  "refreshed_mart_rows": 350,
+  "additional_mart_rows": 5,
+  "decoded_eurostat_positions": 2100,
+  "valid_eurostat_observations": 2090,
+  "missing_eurostat_observations": 10,
+  "flagged_eurostat_observations": 6,
+  "valid_gas_prices": 70,
+  "eurostat_historical_revision_counts": {
+    "unchanged": 2058,
+    "missing_to_available": 6,
+    "both_missing": 4,
+    "numeric_revision": 2
+  },
+  "eurostat_status_changes": 6,
+  "world_bank_historical_revision_counts": {
+    "unchanged": 69
+  },
+  "october_actuals_available": 4,
+  "baseline_methodology_reconciliation": "PASSED",
+  "dynamic_data_quality_tests": "PASSED",
+  "baseline_source_integrity": "PASSED",
+  "baseline_output_integrity": "PASSED",
+  "refresh_snapshot_integrity": "PASSED",
+  "forecast_evaluation": "PENDING",
+  "numerical_tolerance": 1e-08,
+  "outputs": [
+    {
+      "filename": "eurostat_decoded_observations.csv",
+      "rows": 2100,
+      "columns": 8,
+      "size_bytes": 82952,
+      "sha256": "d0c2babbb61f26ca0a98f8510c8167ef075e347987f21919fb8de785558dadfe"
+    },
+    {
+      "filename": "world_bank_monthly_gas_prices.csv",
+      "rows": 70,
+      "columns": 2,
+      "size_bytes": 1275,
+      "sha256": "70e80abaa757a68aebd6cdd65cce7090853d725541811689ffca641314386c7c"
+    },
+    {
+      "filename": "eurostat_missing_observations.csv",
+      "rows": 10,
+      "columns": 8,
+      "size_bytes": 423,
+      "sha256": "74dbd6aca5a997f570e34c315f50b5c1e3dc9f8bd8e9dda79cb2bce140ca5874"
+    },
+    {
+      "filename": "eurostat_flagged_observations.csv",
+      "rows": 6,
+      "columns": 8,
+      "size_bytes": 320,
+      "sha256": "5e04dc74b6b4ee7ef6291b5edde7fa8b416906502340bcdddfd98d1056c180c6"
+    },
+    {
+      "filename": "eurostat_historical_comparison.csv",
+      "rows": 2070,
+      "columns": 10,
+      "size_bytes": 104668,
+      "sha256": "c595eb71e5cee21408eca73a1e3cb925f6b836958499162c40eb93782f3534e2"
+    },
+    {
+      "filename": "eurostat_historical_revisions.csv",
+      "rows": 12,
+      "columns": 10,
+      "size_bytes": 849,
+      "sha256": "a487c82cffc37616dc73fcefe8cf0b4f006f271833948803df31dc69d43aa317"
+    },
+    {
+      "filename": "world_bank_historical_comparison.csv",
+      "rows": 69,
+      "columns": 5,
+      "size_bytes": 2688,
+      "sha256": "851622f8873873d3548084d157fe63923d276f4a8c2f878fcb181c3e80679b7e"
+    },
+    {
+      "filename": "world_bank_historical_revisions.csv",
+      "rows": 0,
+      "columns": 5,
+      "size_bytes": 94,
+      "sha256": "9fed420d2c99e112ddb4e3883f77465ff91cd5fe2e35292939ff5ce53d4cf183"
+    },
+    {
+      "filename": "uc2_analysis_refreshed.csv",
+      "rows": 350,
+      "columns": 25,
+      "size_bytes": 50896,
+      "sha256": "e176051c09861017c8cc32e85b42adbbe13c74d4795fd188c2b9b9adee4824e5"
+    },
+    {
+      "filename": "uc2_exposure_shift_refreshed.csv",
+      "rows": 4,
+      "columns": 5,
+      "size_bytes": 227,
+      "sha256": "5f9ad0d57bd260c3720d591e082378f5768afbf72e0fe76a6d76797eeb719542"
+    },
+    {
+      "filename": "uc2_october_2026_actuals.csv",
+      "rows": 5,
+      "columns": 4,
+      "size_bytes": 170,
+      "sha256": "2d2884e8e450737dfd7148712dd17916ad919f701efb3363f000aa4baceb05bb"
+    }
+  ]
+}

@@ -10,3 +10,4 @@
 *.xlsx binary
 *.pbix binary
 *.pdf binary
+*.json -text

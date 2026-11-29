@@ -1,0 +1,128 @@
+{
+  "project": "Global Trade Energy Intelligence",
+  "use_case": "UC2",
+  "refresh_id": "2026-11-29_121749_UTC",
+  "target_month": "2026-10",
+  "unit": "million cubic metres",
+  "evaluation_type": "Subsequent-release evaluation of preserved original forecasts",
+  "original_forecast_file": "Data/Processed/Reproducible Pipeline/uc2_october_2026_forecasts.csv",
+  "original_forecast_sha256": "6ff70f115a5bec67f62e32c8f6f88e517387c5411cb97dcd35395633fabbe8c0",
+  "actuals_file": "Data/Refresh/2026-11-29_121749_UTC/Processed/uc2_october_2026_actuals.csv",
+  "actuals_sha256": "2d2884e8e450737dfd7148712dd17916ad919f701efb3363f000aa4baceb05bb",
+  "reporting_countries": 5,
+  "available_actuals": 4,
+  "evaluation_coverage_pct": 80.0,
+  "excluded_reporters": [
+    "DE"
+  ],
+  "provisional_actual_reporters": [
+    "IT"
+  ],
+  "zero_actual_reporters": [
+    "CY"
+  ],
+  "recommended_forecast_metrics": {
+    "evaluated_observations": 4,
+    "mae": 32.966123244622544,
+    "rmse": 39.35530582961366,
+    "mean_signed_error": -18.896123244622537,
+    "wape_pct": 1.599662039278701,
+    "mape_pct": 8.156493729892427,
+    "mape_observations": 3
+  },
+  "common_sample_model_comparison": [
+    {
+      "model": "Ridge Regression",
+      "evaluation_sample": "common_available_actuals",
+      "evaluated_observations": 4,
+      "mae": 28.904950254449943,
+      "rmse": 37.02914498752957,
+      "mean_signed_error": -22.957296234795137,
+      "wape_pct": 1.4025959718155578,
+      "mape_pct": 3.024880077653872,
+      "mape_observations": 3
+    },
+    {
+      "model": "Recommended Model",
+      "evaluation_sample": "common_available_actuals",
+      "evaluated_observations": 4,
+      "mae": 32.966123244622544,
+      "rmse": 39.35530582961366,
+      "mean_signed_error": -18.896123244622537,
+      "wape_pct": 1.599662039278701,
+      "mape_pct": 8.156493729892427,
+      "mape_observations": 3
+    },
+    {
+      "model": "Last-Month Naive",
+      "evaluation_sample": "common_available_actuals",
+      "evaluated_observations": 4,
+      "mae": 198.03525000000005,
+      "rmse": 299.932507825094,
+      "mean_signed_error": -183.96525000000005,
+      "wape_pct": 9.6095458211254,
+      "mape_pct": 14.495101190325332,
+      "mape_observations": 3
+    },
+    {
+      "model": "Seasonal Naive",
+      "evaluation_sample": "common_available_actuals",
+      "evaluated_observations": 4,
+      "mae": 265.58624999999984,
+      "rmse": 408.36327896647344,
+      "mean_signed_error": 265.58624999999984,
+      "wape_pct": 12.887418976348217,
+      "mape_pct": 16.2275465794739,
+      "mape_observations": 3
+    }
+  ],
+  "excluding_provisional_metrics": {
+    "evaluated_observations": 3,
+    "mae": 27.82489278074374,
+    "rmse": 35.841252894944915,
+    "mean_signed_error": -9.064892780743728,
+    "wape_pct": 2.510776403400268,
+    "mape_pct": 11.742835812718434,
+    "mape_observations": 2
+  },
+  "model_retraining_performed": false,
+  "original_forecasts_modified": false,
+  "historical_revisions_used_in_original_forecasts": false,
+  "original_forecast_integrity": "PASSED",
+  "actuals_integrity": "PASSED",
+  "forecast_evaluation_status": "PASSED",
+  "limitations": [
+    "Evaluation covers one target month.",
+    "Countries with missing actuals are excluded.",
+    "Provisional actuals may subsequently be revised.",
+    "MAPE excludes zero actual observations.",
+    "WAPE uses the sum of absolute actual quantities.",
+    "Model comparisons use a common observation sample.",
+    "Results do not establish general model superiority.",
+    "Original forecasts were not retrained using refreshed data.",
+    "Forecast creation timing has not been independently authenticated."
+  ],
+  "outputs": [
+    {
+      "filename": "uc2_october_forecast_evaluation.csv",
+      "rows": 5,
+      "columns": 18,
+      "size_bytes": 1478,
+      "sha256": "847e5ee5278259be5eb5ac824b65dedb81615ef46fc710a3ccc353395c8c8bf6"
+    },
+    {
+      "filename": "uc2_october_model_comparison.csv",
+      "rows": 4,
+      "columns": 9,
+      "size_bytes": 672,
+      "sha256": "ec9f3e2df50164bb4523280e3c332944a72ad82859d6536d9a93f8a2df78d19a"
+    },
+    {
+      "filename": "uc2_october_sensitivity_analysis.csv",
+      "rows": 2,
+      "columns": 8,
+      "size_bytes": 356,
+      "sha256": "41e1a99d0c89854734583733540752ed0e1bfe9c8d7b804dab60e87f39682d1a"
+    }
+  ]
+}

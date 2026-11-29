@@ -1,0 +1,13 @@
+﻿reporter,partner,month,import_quantity_baseline,status_flag_baseline,import_quantity_refreshed,status_flag_refreshed,revision_type,difference,status_changed
+DE,AL,2026-09-01,,,0.0,,missing_to_available,,False
+DE,CA,2026-09-01,,,0.0,,missing_to_available,,False
+DE,CH,2026-09-01,,,0.002,,missing_to_available,,False
+DE,RU,2026-09-01,,,0.0,,missing_to_available,,False
+DE,TOTAL,2026-09-01,,,6607.694,,missing_to_available,,False
+DE,UK,2026-09-01,,,0.0,,missing_to_available,,False
+IT,AL,2026-09-01,893.742,p,893.742,,unchanged,0.0,True
+IT,CA,2026-09-01,0.0,p,0.0,,unchanged,0.0,True
+IT,CH,2026-09-01,595.117,p,595.118,,numeric_revision,0.00100000000009004,True
+IT,RU,2026-09-01,0.0,p,0.0,,unchanged,0.0,True
+IT,TOTAL,2026-09-01,4719.915,p,4787.95,,numeric_revision,68.03499999999985,True
+IT,UK,2026-09-01,0.0,p,0.0,,unchanged,0.0,True

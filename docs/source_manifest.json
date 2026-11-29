@@ -1,7 +1,7 @@
 {
   "project": "Global Trade Energy Intelligence",
   "use_case": "UC2",
-  "manifest_version": "1.1.0",
+  "manifest_version": "1.2.0",
   "verification_date": "2026-11-29",
   "snapshot_type": "cached",
   "sources": [
@@ -121,12 +121,270 @@
       "probe_status": "PASSED"
     },
     "limitations": [
-      "Live source probing does not constitute a complete automated refresh.",
-      "Five missing Eurostat observations remain to be individually identified.",
+      "Live source probing alone does not constitute a complete automated refresh.",
+      "Five missing Eurostat observations were not individually identified during the initial probe.",
       "A newer returned Eurostat period does not guarantee complete country-partner coverage.",
-      "Live response payloads were retrieved into memory but were not cached as new source snapshots.",
+      "Initial probe response payloads were retrieved into memory but were not cached during the probe stage.",
       "Historical cached source authentication remains partial."
     ]
+  },
+  "automated_refresh": {
+    "refresh_id": "2026-11-29_121749_UTC",
+    "refresh_date": "2026-11-29",
+    "refresh_type": "scripted_fixed_period_public_source_refresh",
+    "snapshot_directory": "Data/Refresh/2026-11-29_121749_UTC",
+    "refresh_source_manifest": "Data/Refresh/2026-11-29_121749_UTC/source_manifest.json",
+    "final_validation_manifest": "Data/Refresh/2026-11-29_121749_UTC/final_validation_manifest.json",
+    "scripts": {
+      "source_retrieval": "scripts/refresh_sources.py",
+      "analytical_mart": "scripts/build_refreshed_mart.py",
+      "forecast_evaluation": "scripts/evaluate_october_forecasts.py",
+      "validation_finalization": "scripts/finalize_refresh_validation.py"
+    },
+    "execution_commands": {
+      "source_retrieval": "python scripts/refresh_sources.py",
+      "analytical_mart": "python scripts/build_refreshed_mart.py --snapshot 2026-11-29_121749_UTC",
+      "forecast_evaluation": "python scripts/evaluate_october_forecasts.py --snapshot 2026-11-29_121749_UTC",
+      "validation_finalization": "python scripts/finalize_refresh_validation.py --snapshot 2026-11-29_121749_UTC --backup <backup_directory>"
+    },
+    "refreshed_analytical_scope": {
+      "start_month": "2021-01",
+      "end_month": "2026-10",
+      "monthly_periods": 70,
+      "additional_months": 1,
+      "reporting_country_count": 5,
+      "selected_partner_count": 5,
+      "published_total_included": true,
+      "reporters": ["BE", "CY", "DE", "IT", "LV"],
+      "partners": ["AL", "CA", "RU", "CH", "UK"],
+      "total_import_partner_code": "TOTAL"
+    },
+    "eurostat": {
+      "retrieval_status": "PASSED",
+      "http_status": 200,
+      "publisher_last_updated": "2026-11-25T23:00:00+0100",
+      "file_path": "Data/Refresh/2026-11-29_121749_UTC/eurostat_nrg_ti_gasm.json",
+      "format": "JSON-stat",
+      "size_bytes": 33655,
+      "sha256": "bb304846c8b3bdec4238d06f8db8e1e0711f8bf1ca3b9c40860a1de2ac1de2da",
+      "dimensions": ["freq", "siec", "partner", "unit", "geo", "time"],
+      "dimension_sizes": [1, 1, 6, 1, 5, 70],
+      "expected_observations": 2100,
+      "valid_observations": 2090,
+      "missing_observations": 10,
+      "zero_observations": 1438,
+      "nonzero_observations": 652,
+      "flagged_observations": 6,
+      "completeness_percentage": 99.5238095238,
+      "json_stat_decoding": "PASSED",
+      "missing_observation_details": [
+        {
+          "reporter": "DE",
+          "month": "2024-03",
+          "partners": ["UK", "AL", "RU", "CA"],
+          "missing_observations": 4
+        },
+        {
+          "reporter": "DE",
+          "month": "2026-10",
+          "partners": ["AL", "CA", "RU", "CH", "UK", "TOTAL"],
+          "missing_observations": 6
+        }
+      ],
+      "provisional_observation_details": [
+        {
+          "reporter": "IT",
+          "month": "2026-10",
+          "status_flag": "p",
+          "flagged_observations": 6
+        }
+      ],
+      "snapshot_integrity": "PASSED"
+    },
+    "world_bank": {
+      "retrieval_status": "PASSED",
+      "http_status": 200,
+      "file_path": "Data/Refresh/2026-11-29_121749_UTC/CMO-Historical-Data-Monthly.xlsx",
+      "format": "XLSX",
+      "size_bytes": 587760,
+      "sha256": "3c8d9d8dbb48342fdbf24777c39a8ce8964cc2fd0958f72f6779e6e4ad99cde2",
+      "stated_update_date": "2026-11-03",
+      "worksheet": "Monthly Prices",
+      "selected_variable": "Natural gas, Europe",
+      "unit": "USD/MMBtu",
+      "start_month": "2021-01",
+      "end_month": "2026-10",
+      "expected_observations": 70,
+      "valid_observations": 70,
+      "missing_observations": 0,
+      "completeness_percentage": 100,
+      "snapshot_integrity": "PASSED"
+    },
+    "historical_revision_analysis": {
+      "comparison_start_month": "2021-01",
+      "comparison_end_month": "2026-09",
+      "numerical_tolerance": 1e-08,
+      "eurostat": {
+        "compared_observations": 2070,
+        "unchanged": 2058,
+        "missing_to_available": 6,
+        "available_to_missing": 0,
+        "both_missing": 4,
+        "numeric_revision": 2,
+        "status_changes": 6,
+        "status_only_changes": 4,
+        "total_changed_records": 12,
+        "changed_period": "2026-09",
+        "affected_reporters": ["DE", "IT"],
+        "germany_september_total_import": {
+          "baseline_value": null,
+          "refreshed_value": 6607.694,
+          "unit": "MIO_M3"
+        },
+        "italy_september_total_import": {
+          "baseline_value": 4719.915,
+          "refreshed_value": 4787.950,
+          "difference": 68.035,
+          "unit": "MIO_M3"
+        }
+      },
+      "world_bank": {
+        "compared_observations": 69,
+        "unchanged": 69,
+        "total_changed_records": 0
+      },
+      "status": "PASSED"
+    },
+    "analytical_mart": {
+      "baseline_rows": 345,
+      "refreshed_rows": 350,
+      "additional_rows": 5,
+      "columns": 25,
+      "duplicate_keys": 0,
+      "output_path": "Data/Refresh/2026-11-29_121749_UTC/Processed/uc2_analysis_refreshed.csv",
+      "size_bytes": 50896,
+      "sha256": "e176051c09861017c8cc32e85b42adbbe13c74d4795fd188c2b9b9adee4824e5",
+      "baseline_methodology_reconciliation": "PASSED",
+      "quality_tests": {
+        "complete_monthly_keys": "PASSED",
+        "partner_share_totals": "PASSED",
+        "hhi_bounds": "PASSED",
+        "coverage_bounds": "PASSED",
+        "twelve_month_share_changes": "PASSED",
+        "missing_value_propagation": "PASSED",
+        "top_partner_validation": "PASSED",
+        "gas_price_completeness": "PASSED"
+      },
+      "validation_report": "Data/Refresh/2026-11-29_121749_UTC/Processed/refresh_validation_report.json",
+      "status": "PASSED"
+    },
+    "forecast_evaluation": {
+      "target_month": "2026-10",
+      "evaluation_type": "subsequent_release_evaluation_of_preserved_forecasts",
+      "unit": "million cubic metres",
+      "reporting_countries": 5,
+      "evaluated_countries": 4,
+      "evaluation_coverage_percentage": 80,
+      "missing_actual_reporters": ["DE"],
+      "provisional_actual_reporters": ["IT"],
+      "zero_actual_reporters": ["CY"],
+      "recommended_forecast_metrics": {
+        "mae": 32.966123,
+        "rmse": 39.355306,
+        "mean_signed_error": -18.896123,
+        "wape_pct": 1.599662,
+        "mape_pct": 8.156494,
+        "mape_observations": 3
+      },
+      "common_sample_model_comparison": [
+        {
+          "model": "Ridge Regression",
+          "evaluated_observations": 4,
+          "mae": 28.904950,
+          "rmse": 37.029145,
+          "wape_pct": 1.402596
+        },
+        {
+          "model": "Recommended Model",
+          "evaluated_observations": 4,
+          "mae": 32.966123,
+          "rmse": 39.355306,
+          "wape_pct": 1.599662
+        },
+        {
+          "model": "Last-Month Naive",
+          "evaluated_observations": 4,
+          "mae": 198.035250,
+          "rmse": 299.932508,
+          "wape_pct": 9.609546
+        },
+        {
+          "model": "Seasonal Naive",
+          "evaluated_observations": 4,
+          "mae": 265.586250,
+          "rmse": 408.363279,
+          "wape_pct": 12.887419
+        }
+      ],
+      "excluding_provisional_actuals": {
+        "evaluated_observations": 3,
+        "mae": 27.824893,
+        "rmse": 35.841253,
+        "wape_pct": 2.510776
+      },
+      "reported_metrics_decimal_places": 6,
+      "model_retraining_performed": false,
+      "original_forecasts_modified": false,
+      "historical_revisions_used_in_original_forecasts": false,
+      "original_forecast_integrity": "PASSED",
+      "actuals_integrity": "PASSED",
+      "evaluation_report": "Data/Refresh/2026-11-29_121749_UTC/Processed/Forecast_Evaluation/october_forecast_evaluation_report.json",
+      "status": "PASSED"
+    },
+    "reproducibility": {
+      "validation_date": "2026-11-29",
+      "validation_type": "cached_source_regeneration_existing_isolated_environment",
+      "python_version": "3.12.8",
+      "environment_name": "uc2_reproducibility",
+      "requirements_file": "requirements.txt",
+      "analytical_csv_outputs": 11,
+      "forecast_csv_outputs": 3,
+      "generated_validation_reports": 2,
+      "original_output_files": 16,
+      "regenerated_output_files": 16,
+      "exact_sha256_matches": 16,
+      "missing_files": 0,
+      "unexpected_files": 0,
+      "mismatched_files": 0,
+      "exact_match_percentage": 100,
+      "baseline_source_integrity": "PASSED",
+      "baseline_output_integrity": "PASSED",
+      "cached_source_reproducibility": "PASSED",
+      "fresh_clone_validation": "PENDING",
+      "cross_environment_validation": "NOT_TESTED"
+    },
+    "baseline_preservation": {
+      "original_cached_sources_modified": false,
+      "original_analytical_outputs_modified": false,
+      "original_forecasts_modified": false,
+      "original_dashboard_modified": false,
+      "status": "PASSED"
+    },
+    "limitations": [
+      "The refresh uses a fixed October 2026 endpoint and a specified World Bank workbook URL.",
+      "Automatic discovery of future releases has not been validated.",
+      "Historical baseline source authentication remains partial.",
+      "Germany's October 2026 actual imports are unavailable.",
+      "Italy's October 2026 actual imports are provisional.",
+      "Forecast evaluation covers one target month and does not establish general model superiority.",
+      "Original forecast creation timing has not been independently authenticated.",
+      "MAPE excludes observations with zero actual imports.",
+      "Exact output reproducibility has been demonstrated within the existing isolated Python environment.",
+      "Fresh-clone validation of the refreshed pipeline remains pending.",
+      "Cross-environment reproducibility of refreshed outputs has not been tested.",
+      "A pandas FutureWarning concerning null representations remains non-blocking in the pinned environment."
+    ],
+    "overall_status": "PASSED_WITH_DOCUMENTED_LIMITATIONS"
   },
   "validation_status": {
     "cached_source_hashes_recorded": true,
@@ -140,7 +398,21 @@
     "latest_live_world_bank_period": "2026-10",
     "new_monthly_period_identified": true,
     "cached_source_integrity_after_probe": "PASSED",
-    "live_api_refresh": "NOT_VALIDATED",
-    "automated_source_refresh": "NOT_VALIDATED"
+    "live_api_refresh": "PASSED",
+    "automated_source_refresh": "PASSED",
+    "automated_future_release_discovery": "NOT_VALIDATED",
+    "refreshed_snapshot_integrity": "PASSED",
+    "baseline_methodology_reconciliation": "PASSED",
+    "historical_revision_analysis": "PASSED",
+    "refreshed_analytical_mart": "PASSED",
+    "dynamic_data_quality_tests": "PASSED",
+    "october_forecast_evaluation": "PASSED",
+    "cached_refresh_reproducibility": "PASSED",
+    "exact_refreshed_output_matches": 16,
+    "total_refreshed_outputs": 16,
+    "consolidated_validation": "PASSED",
+    "refreshed_pipeline_fresh_clone_validation": "PENDING",
+    "refreshed_pipeline_cross_environment_validation": "NOT_TESTED",
+    "original_baseline_preservation": "PASSED"
   }
 }

@@ -1,0 +1,126 @@
+{
+  "project": "Global Trade Energy Intelligence",
+  "use_case": "UC2",
+  "manifest_version": "1.0.0",
+  "snapshot_type": "live_refresh",
+  "refresh_id": "2026-11-29_121749_UTC",
+  "refresh_started_at_utc": "2026-11-29T12:17:49.151528+00:00",
+  "refresh_completed_at_utc": "2026-11-29T12:17:51.074044+00:00",
+  "baseline_manifest": "docs/source_manifest.json",
+  "baseline_manifest_version": "1.1.0",
+  "analytical_scope": {
+    "start_month": "2021-01",
+    "end_month": "2026-10",
+    "expected_months": 70,
+    "reporters": [
+      "BE",
+      "CY",
+      "DE",
+      "IT",
+      "LV"
+    ],
+    "selected_partners": [
+      "AL",
+      "CA",
+      "RU",
+      "CH",
+      "UK"
+    ],
+    "published_total_included": true
+  },
+  "sources": [
+    {
+      "source_id": "eurostat_natural_gas",
+      "publisher": "Eurostat",
+      "dataset_code": "nrg_ti_gasm",
+      "dataset_label": "Natural gas imports - monthly data",
+      "request_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ti_gasm?lang=EN&freq=M&siec=G3000&unit=MIO_M3&geo=BE&geo=CY&geo=DE&geo=IT&geo=LV&partner=AL&partner=CA&partner=RU&partner=CH&partner=UK&partner=TOTAL&sinceTimePeriod=2021-01&untilTimePeriod=2026-10",
+      "http_status": 200,
+      "publisher_last_updated": "2026-11-25T23:00:00+0100",
+      "retrieved_at_utc": "2026-11-29T12:17:49.921311+00:00",
+      "format": "JSON-stat",
+      "dimensions": [
+        "freq",
+        "siec",
+        "partner",
+        "unit",
+        "geo",
+        "time"
+      ],
+      "dimension_sizes": [
+        1,
+        1,
+        6,
+        1,
+        5,
+        70
+      ],
+      "reporters": [
+        "BE",
+        "CY",
+        "DE",
+        "IT",
+        "LV"
+      ],
+      "selected_partners": [
+        "AL",
+        "CA",
+        "RU",
+        "CH",
+        "UK"
+      ],
+      "published_total_included": true,
+      "frequency": "M",
+      "product_code": "G3000",
+      "unit": "MIO_M3",
+      "first_month": "2021-01",
+      "last_month": "2026-10",
+      "expected_observations": 2100,
+      "valid_observations": 2090,
+      "missing_observations": 10,
+      "completeness_percentage": 99.52,
+      "status_flags_preserved": true,
+      "size_bytes": 33655,
+      "sha256": "bb304846c8b3bdec4238d06f8db8e1e0711f8bf1ca3b9c40860a1de2ac1de2da",
+      "file_path": "Data/Refresh/2026-11-29_121749_UTC/eurostat_nrg_ti_gasm.json"
+    },
+    {
+      "source_id": "world_bank_pink_sheet",
+      "publisher": "World Bank",
+      "dataset_name": "Commodity Price Data - The Pink Sheet",
+      "request_url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-29T12:17:50.970747+00:00",
+      "stated_update_date": "November 03, 2026",
+      "http_last_modified": "Tue, 03 Nov 2026 19:30:42 GMT",
+      "format": "XLSX",
+      "worksheet": "Monthly Prices",
+      "selected_variable": "Natural gas, Europe",
+      "unit": "USD/MMBtu",
+      "source_unit_label": "($/mmbtu)",
+      "worksheet_rows": 808,
+      "worksheet_columns": 72,
+      "analysis_start": "2021-01",
+      "analysis_end": "2026-10",
+      "latest_valid_price_month": "2026-10",
+      "expected_observations": 70,
+      "valid_observations": 70,
+      "missing_observations": 0,
+      "duplicate_months": 0,
+      "size_bytes": 587760,
+      "sha256": "3c8d9d8dbb48342fdbf24777c39a8ce8964cc2fd0958f72f6779e6e4ad99cde2",
+      "file_path": "Data/Refresh/2026-11-29_121749_UTC/CMO-Historical-Data-Monthly.xlsx"
+    }
+  ],
+  "validation_status": {
+    "live_source_retrieval": "PASSED",
+    "source_dimension_validation": "PASSED",
+    "price_completeness_validation": "PASSED",
+    "persistent_snapshot_caching": "PASSED",
+    "refreshed_snapshot_integrity": "PASSED",
+    "baseline_source_integrity": "PASSED",
+    "historical_revision_comparison": "PENDING",
+    "detailed_missing_observation_analysis": "PENDING",
+    "refreshed_analytical_mart": "PENDING"
+  }
+}
